@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduCode</title>
+<meta name="claude:search" content="EduCode è un'app in italiano per imparare programmazione, algoritmi e coding dall'infanzia alla scuola media. Quattro mondi illustrati (il prato, il villaggio, l'isola, la stazione spaziale) con sei attività e tre livelli ciascuno: si guida il robot Bit con figure, frecce e blocchi colorati, si lavora con condizioni, codice binario, diagrammi di flusso, pseudocodice, ordinamento e logica. Ha stelle, badge e una guida per il docente.">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/lexend-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Lexend;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/lexend-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17162a);--card:light-dark(#ffffff,#242340);--ink:light-dark(#1d2340,#f3f1ff);--soft:light-dark(#5b6076,#b9b7cf);--line:light-dark(#efe2cf,#3a3854);--wc:#f28c28;--wd:#b85d10;--ws:light-dark(#fff0dd,#33281c);--go:#22a447;--bl:#3d6fe0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+.stars{display:inline-flex;gap:2px}.stars svg{width:16px;height:16px}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;padding:12px 22px;font-weight:700;font-size:18px;background:var(--go);color:#fff;min-height:52px;box-shadow:0 4px 0 #157a32}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 #157a32}
+.big svg{flex:none}
+.sec-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 14px;min-height:52px;font-weight:600}
+.sec-btn svg{width:20px;height:20px;flex:none}
+.big:disabled,.sec-btn:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#1d2340;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.5px;background:none;border:0;padding:0;color:#fff}
+.logo svg{width:40px;height:40px}
+.logo span{color:#ffd34d}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;min-height:44px}
+.pill svg{width:20px;height:20px}
+@media(max-width:560px){.pill .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+</style>
+<header class="top"><div class="wrap">
+ <button class="logo" id="goHome" aria-label="EduCode, torna alla mappa"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="6" x2="50" y2="20" stroke="#fff" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#ffd34d"/><rect x="18" y="20" width="64" height="48" rx="15" fill="#2ec4b6" stroke="#fff" stroke-width="4"/><rect x="27" y="29" width="46" height="30" rx="9" fill="#1d2340"/><ellipse cx="41" cy="42" rx="4.5" ry="6" fill="#fff"/><ellipse cx="59" cy="42" rx="4.5" ry="6" fill="#fff"/><path d="M42 50 Q50 56 58 50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="70" width="40" height="18" rx="6" fill="#2ec4b6" stroke="#fff" stroke-width="4"/></svg>Edu<span>Code</span></button>
+ <span class="sp"></span>
+ <span class="pill" id="starTot" aria-label="Stelle raccolte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffd34d"/></svg><span>0</span></span>
+ <button class="pill" id="openTeacher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z" fill="#fff"/><path d="M7 10v5c0 2 10 2 10 0v-5" fill="none" stroke="#fff" stroke-width="2"/></svg><span class="lbl">Per il docente</span></button>
+</div></header>
+
+<main id="home">
+<style>
+.hero{background:#1d2340;color:#fff;padding:10px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-1px}
+.hero h1 span{color:#ffd34d}
+.hero p{font-size:17px;color:#c9cbe6;max-width:40ch;margin:14px 0 0}
+#map{width:100%;height:auto;display:block}
+#map [data-w]{cursor:pointer;transition:transform .2s}
+#map [data-w]:hover{transform:translateY(-4px)}
+#map text{font-family:Lexend,sans-serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:28px 0 12px}
+.wcard{display:grid;text-align:left;border:0;border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 var(--line);padding:0;transition:transform .15s}
+.wcard:hover{transform:translateY(-3px)}
+.wtop{display:flex;gap:12px;align-items:center;background:var(--wc);color:#fff;padding:16px}
+.wtop svg{width:76px;height:76px;flex:none;background:rgba(255,255,255,.18);border-radius:18px}
+.wtop small{display:block;font-size:13px;opacity:.9}
+.wtop b{display:block;font-size:22px;font-weight:800;line-height:1.1}
+.wtop em{display:block;font-style:normal;font-size:14px;opacity:.95}
+.wbot{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:var(--soft);font-size:14px;font-weight:600}
+.note{font-size:13px;color:var(--soft);padding:6px 0 34px}
+</style>
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>Il mondo di <span>Bit</span></h1>
+  <p>Bit è un robot che fa esattamente quello che gli dici. Quattro mondi per imparare a pensare come un programmatore, dai 4 ai 14 anni.</p>
+ </div>
+ <svg id="map" viewBox="0 0 760 380" role="img" aria-label="Mappa dei quattro mondi di EduCode">
+  <defs><radialGradient id="glow"><stop offset="0" stop-color="#3a4290"/><stop offset="1" stop-color="#1d2340"/></radialGradient></defs>
+  <ellipse cx="380" cy="200" rx="380" ry="190" fill="url(#glow)"/>
+  <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.6"/><circle cx="700" cy="30" r="2"/><circle cx="620" cy="350" r="1.4"/><circle cx="140" cy="350" r="1.8"/><circle cx="380" cy="20" r="1.4"/><circle cx="520" cy="60" r="1.2"/></g>
+  <path d="M110 300 C200 250 230 330 310 270 S450 150 510 210 S640 160 660 90" fill="none" stroke="#e3c79f" stroke-width="18" stroke-linecap="round" opacity=".9"/>
+  <path d="M110 300 C200 250 230 330 310 270 S450 150 510 210 S640 160 660 90" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <g data-w="0" tabindex="0" role="button" aria-label="Mondo 1, il prato"><ellipse cx="120" cy="290" rx="86" ry="58" fill="#8fd16b"/><ellipse cx="120" cy="280" rx="86" ry="50" fill="#a9e083"/><g transform="translate(66 236) scale(.36)"><rect x="48" y="50" width="4" height="34" fill="#3e9b4f"/><g fill="#ff8fb1"><circle cx="50" cy="34" r="10"/><circle cx="36" cy="44" r="10"/><circle cx="64" cy="44" r="10"/><circle cx="42" cy="58" r="10"/><circle cx="58" cy="58" r="10"/></g><circle cx="50" cy="47" r="8" fill="#ffd34d"/></g><g transform="translate(140 250) scale(.36)"><rect x="48" y="50" width="4" height="34" fill="#3e9b4f"/><g fill="#fff"><circle cx="50" cy="34" r="10"/><circle cx="36" cy="44" r="10"/><circle cx="64" cy="44" r="10"/><circle cx="42" cy="58" r="10"/><circle cx="58" cy="58" r="10"/></g><circle cx="50" cy="47" r="8" fill="#ffd34d"/></g><path d="M118 290 C102 282 100 270 106 266 C110 264 126 264 130 266 C136 270 134 282 118 290z" fill="#e5413b"/><rect x="62" y="340" width="116" height="30" rx="15" fill="#4fae3e"/><text x="120" y="360" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1 · Il prato</text></g>
+  <g data-w="1" tabindex="0" role="button" aria-label="Mondo 2, il villaggio"><ellipse cx="310" cy="262" rx="88" ry="60" fill="#e0791a"/><ellipse cx="310" cy="252" rx="88" ry="52" fill="#f28c28"/><rect x="262" y="238" width="38" height="30" rx="4" fill="#fff4e6"/><polygon points="258,240 281,218 304,240" fill="#b4441a"/><rect x="308" y="226" width="44" height="42" rx="4" fill="#fff4e6"/><polygon points="304,228 330,202 356,228" fill="#b4441a"/><rect x="324" y="246" width="12" height="22" fill="#7a3b16"/><rect x="250" y="314" width="120" height="30" rx="15" fill="#b85d10"/><text x="310" y="334" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2 · Il villaggio</text></g>
+  <g data-w="2" tabindex="0" role="button" aria-label="Mondo 3, l'isola"><ellipse cx="510" cy="212" rx="86" ry="56" fill="#5fb8ea"/><ellipse cx="510" cy="206" rx="54" ry="30" fill="#f6dc9b"/><path d="M512 202 Q508 180 516 160" stroke="#a5713e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M516 160 q-20 -6 -32 6 q16 -2 32 -6z M516 160 q20 -8 30 4 q-16 -4 -30 -4z M516 160 q-6 -18 -22 -20 q10 8 22 20z M516 160 q12 -16 26 -14 q-14 4 -26 14z" fill="#2f9a4e"/><rect x="532" y="196" width="22" height="14" rx="2" fill="#a0612e"/><rect x="450" y="262" width="120" height="30" rx="15" fill="#136f9e"/><text x="510" y="282" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3 · L'isola</text></g>
+  <g data-w="3" tabindex="0" role="button" aria-label="Mondo 4, la stazione spaziale"><circle cx="660" cy="88" r="58" fill="#6a4bd1"/><ellipse cx="660" cy="88" rx="88" ry="16" fill="none" stroke="#c7b6ff" stroke-width="5"/><rect x="630" y="72" width="60" height="30" rx="8" fill="#3a3f78"/><rect x="608" y="80" width="22" height="14" fill="#2b9fd8"/><rect x="690" y="80" width="22" height="14" fill="#2b9fd8"/><circle cx="660" cy="87" r="7" fill="#ffd34d"/><rect x="584" y="154" width="152" height="30" rx="15" fill="#4a30a8"/><text x="660" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">4 · La stazione</text></g>
+  <g transform="translate(270 108) scale(.82)"><line x1="50" y1="8" x2="50" y2="20" stroke="#fff" stroke-width="4"/><circle cx="50" cy="8" r="6" fill="#ffd34d"/><rect x="20" y="20" width="60" height="44" rx="14" fill="#2ec4b6" stroke="#1b8c82" stroke-width="3"/><rect x="28" y="28" width="44" height="28" rx="9" fill="#1d2340"/><path d="M36 43 Q41 36 46 43 M54 43 Q59 36 64 43" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 48 Q50 57 59 48" stroke="#fff" stroke-width="3" fill="#ff8fb1" stroke-linecap="round"/><rect x="30" y="64" width="40" height="20" rx="6" fill="#2ec4b6" stroke="#1b8c82" stroke-width="3"/><circle cx="38" cy="88" r="7" fill="#24304f"/><circle cx="62" cy="88" r="7" fill="#24304f"/></g>
+ </svg>
+</div></section>
+<section class="wrap">
+ <div class="worlds" id="worlds"></div>
+ <p class="note">24 attività, 72 livelli. Tocca un mondo per iniziare. I progressi restano solo su questo dispositivo.</p>
+</section>
+</main>
+
+<main id="world" hidden>
+<style>
+.wban{background:var(--wc);color:#fff}
+.wban .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:center;padding-top:22px;padding-bottom:22px}
+.wban h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+.wban .age{font-weight:600;opacity:.95;margin:6px 0 10px}
+.wban p{max-width:48ch;margin:0 0 16px;font-size:17px}
+.wban .btns{display:flex;gap:10px;flex-wrap:wrap}
+.wban .btns button{border:0;border-radius:14px;padding:10px 16px;min-height:48px;font-weight:700;background:rgba(255,255,255,.2);color:#fff}
+.wban .btns button.w{background:#fff;color:var(--wd)}
+#wArt svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media(max-width:820px){.wban .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{padding-top:28px;padding-bottom:6px}
+.sec h2{font-size:26px;font-weight:800;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;min-height:108px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--wc)}
+.card .ic svg{width:76px;height:76px;display:block}
+.card b{display:block;font-size:18px;font-weight:700;line-height:1.2}
+.card small{display:block;color:var(--soft);font-size:14px;margin:2px 0 6px}
+.card .stars svg{width:13px;height:13px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding-bottom:40px}
+.badge{display:flex;align-items:center;gap:12px;background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:12px 14px;color:var(--soft)}
+.badge.on{border-style:solid;border-color:#f5b400;color:var(--ink)}
+.badge svg{width:44px;height:44px;flex:none}
+.badge b{display:block;font-size:15px}.badge small{font-size:13px}
+</style>
+<section class="wban"><div class="wrap">
+ <div><h1 id="wName"></h1><div class="age" id="wAge"></div><p id="wIntro"></p>
+  <div class="btns"><button class="w" id="oneHour">Percorso da un'ora</button><button id="toMap">Tutti i mondi</button></div></div>
+ <div id="wArt"></div>
+</div></section>
+<section class="sec wrap"><h2>Le attività</h2><div class="cards" id="acts"></div></section>
+<section class="sec wrap"><h2>I badge del mondo</h2><div class="badges" id="badges"></div></section>
+</main>
+
+<main id="play" hidden>
+<style>
+.bar{background:var(--wc);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600}
+.bar h2{font-size:24px;font-weight:800}
+.bar .con{font-size:14px;opacity:.92}
+.lv{display:flex;gap:8px;margin-left:auto}
+.lv button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:12px;min-width:70px;min-height:48px;padding:4px 10px;font-weight:700;display:grid;justify-items:center;line-height:1.1}
+.lv button[aria-current=true]{background:#fff;color:var(--wd)}
+.lv .stars svg{width:12px;height:12px}
+.task{display:flex;gap:12px;align-items:center;padding:14px 0 0}
+.task p{margin:0;font-size:18px;font-weight:500}
+.ico-btn{flex:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink)}
+.ico-btn svg{width:24px;height:24px}
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;padding:14px 0 30px}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:12px;position:relative;overflow:hidden}
+#stage{width:100%;height:auto;display:block;border-radius:16px;background:#e9f6dc;touch-action:manipulation}
+#stage .bitg{transition:transform .38s cubic-bezier(.3,1.4,.6,1)}
+.say{display:flex;gap:10px;align-items:flex-start;margin-top:10px;min-height:66px}
+.say svg{width:56px;height:56px;flex:none}
+.say p{margin:0;background:var(--ws);border-radius:16px;padding:10px 14px;font-size:16px;font-weight:500}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ctrls .big{flex:1 1 140px}
+.ctrls .sec-btn{flex:1 1 100px}
+.codebox{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:8px;display:flex;flex-direction:column;min-height:460px}
+.codebox .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 8px 8px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.codebox .hd b{color:var(--ink);font-size:16px}
+#blk{flex:1;min-height:460px;border-radius:16px;overflow:hidden}
+#pal{flex:1;padding:8px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.bump{animation:bp .4s}
+@keyframes bp{50%{filter:brightness(.8)}}
+.win{position:absolute;inset:auto 14px 14px;z-index:3;background:color-mix(in srgb,var(--card) 95%,transparent);border-radius:18px;padding:14px 16px;text-align:center;border:3px solid #f5b400;display:grid;gap:8px;justify-items:center;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.win h3{font-size:24px;font-weight:800}.win p{margin:0;font-size:15px}
+.win .stars svg{width:36px;height:36px}
+.win .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:2}
+#confetti i{position:absolute;top:-12px;width:10px;height:14px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(var(--r));opacity:.2}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2340;color:#fff;border-radius:16px;padding:12px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20;font-weight:600}
+.toast svg{width:36px;height:36px}
+</style>
+<style>
+/* pannelli delle attività */
+.pl{margin:4px 0 10px;font-weight:600;color:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.tile{border:3px solid var(--line);background:var(--bg);border-radius:22px;min-height:110px;display:grid;place-items:center;padding:10px;position:relative}
+.tile:hover{border-color:var(--wc)}
+.tile svg{width:100%;max-width:120px;height:90px}
+.tile.pic svg{height:110px}
+.row.lg .tile{flex:1 1 120px}
+.tile .num{position:absolute;top:6px;left:10px;font-weight:800;color:var(--wd)}
+.tile.dot span{width:84px;height:84px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.pad{display:grid;grid-template-columns:repeat(3,110px);grid-template-rows:repeat(3,110px);gap:8px;justify-content:center;margin:10px auto}
+.arrow{border:0;border-radius:24px;background:var(--wc);box-shadow:0 6px 0 var(--wd);display:grid;place-items:center}
+.arrow:active{transform:translateY(3px);box-shadow:0 3px 0 var(--wd)}
+.arrow svg{width:64px;height:64px}
+.a-su{grid-area:1/2}.a-sinistra{grid-area:2/1}.a-destra{grid-area:2/3}.a-giu{grid-area:3/2}
+.cnt{text-align:center;font-size:18px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:14px;min-width:64px;min-height:56px;padding:8px 12px;font-weight:800;font-size:20px}
+.chip.on{background:#1d2340;color:#fff;border-color:#1d2340}
+.go{margin-top:14px;width:100%}
+.lt{display:grid;justify-items:center;gap:4px;font-weight:700;color:var(--soft)}
+.lt input{width:64px;height:64px;text-align:center;font:800 28px Lexend,sans-serif;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-transform:uppercase}
+input.bad,.lt input.bad{border-color:#e5413b;background:#ffe9e9}
+.code{font:700 22px/1.5 ui-monospace,Menlo,monospace;margin:0;padding-left:28px;letter-spacing:2px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fcard{border:2px solid var(--line);background:var(--bg);border-radius:14px;min-height:60px;padding:8px 10px;font-weight:600;text-align:left}
+.fcard.sel{border-color:#2b9fd8;background:#e3f4fc;color:#1d2340}
+.fcard.used{opacity:.45;text-decoration:line-through}
+.avail{display:grid;gap:8px}
+.pline{border:2px dashed var(--line);background:var(--bg);border-radius:12px;min-height:46px;padding:8px 12px;text-align:left;font:600 15px ui-monospace,Menlo,monospace}
+.prog{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:l}
+.prog li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:6px 6px 6px calc(10px + var(--ind,0) * 26px);background:var(--card);counter-increment:l}
+.prog li::before{content:counter(l);font-weight:800;color:var(--soft);min-width:18px;margin-left:calc(var(--ind,0) * -26px);margin-right:calc(var(--ind,0) * 26px)}
+.prog li code{flex:1;font:600 15px ui-monospace,Menlo,monospace}
+.prog li span{display:flex;gap:4px}
+.prog li span button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800}
+.prog li.empty{color:var(--soft);justify-content:center;font-style:italic;counter-increment:none}.prog li.empty::before{content:none}
+.pcode{font:600 17px/1.6 ui-monospace,Menlo,monospace;background:#1d2340;color:#e6e8ff;border-radius:14px;padding:12px 16px;margin:0 0 12px;white-space:pre-wrap}
+.ttab{width:100%;border-collapse:collapse}
+.ttab th,.ttab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+.ttab input,.fin input{width:100%;max-width:120px;height:46px;text-align:center;font:700 20px Lexend,sans-serif;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fin{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:12px;font-weight:600}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat div{background:var(--ws);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:36px;font-weight:800}.stat small{color:var(--soft);font-weight:600}
+.gform{display:grid;gap:8px}
+.gform label{font-weight:600}
+.gform input{height:60px;font:800 28px Lexend,sans-serif;text-align:center;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.tries{columns:2;font-weight:600;color:var(--soft)}
+.expr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tog{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:52px;padding:6px 14px;font-weight:800;color:var(--soft)}
+.tog.on{background:#e5413b;border-color:#e5413b;color:#fff}
+.tog.op{background:#1d2340;color:#ffd34d;border-color:#1d2340;min-width:64px;font-size:20px}
+.var{background:var(--ws);border-radius:12px;padding:12px 14px;font-weight:700}
+.algo{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.algo li{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:500}
+.algo li span{width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+.algo li.now{border-color:var(--wc);background:var(--ws)}
+.algo li.ok{opacity:.55}.algo li.ok span{background:var(--go);color:#fff}
+.pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.piece{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:8px;min-height:96px;display:grid;justify-items:center;gap:4px;font-size:14px;font-weight:600}
+.piece svg{width:56px;height:44px}
+@media(max-width:560px){.pad{grid-template-columns:repeat(3,86px);grid-template-rows:repeat(3,86px)}.arrow svg{width:48px;height:48px}.cards2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="bar"><div class="wrap">
+ <button class="back" id="backBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Attività</button>
+ <div><h2 id="aTitle"></h2><div class="con" id="aCon"></div></div>
+ <div class="lv" id="lvBtns" role="group" aria-label="Livelli"></div>
+</div></div>
+<div class="wrap">
+ <div class="task"><button class="ico-btn" id="speakBtn" aria-label="Ascolta la consegna"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="aTask"></p></div>
+ <div class="board">
+  <div>
+   <div class="stagebox">
+    <svg id="stage" viewBox="0 0 500 500" role="img" aria-label="La scena dell'attività"></svg>
+    <div id="confetti" aria-hidden="true"></div>
+    <div class="win" id="win" hidden></div>
+    <div class="say"><svg viewBox="0 0 100 100" id="sayBit" aria-hidden="true"></svg><p id="sayTxt" aria-live="polite"></p></div>
+   </div>
+   <div class="ctrls">
+    <button class="big" id="runBtn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>Via!</button>
+    <button class="sec-btn" id="stepBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l9 7-9 7zM16 5h3v14h-3z" fill="currentColor"/></svg>Un passo</button>
+    <button class="sec-btn" id="resetBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 107-7H8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 1.5L5.5 5 9 8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Ricomincia</button>
+    <button class="sec-btn" id="hintBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9V16h7v-2.1A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Aiuto</button>
+   </div>
+  </div>
+  <div class="codebox">
+   <div class="hd"><b id="codeHd">Il programma di Bit</b><span id="codeInfo"></span></div>
+   <div id="blk"></div>
+   <div id="pal" hidden></div>
+  </div>
+ </div>
+</div>
+</main>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;max-width:800px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,20,40,.55)}
+.dlg{padding:24px 24px 28px}
+.dlg h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.dlg h3{font-size:18px;margin:18px 0 6px}
+.dlg p,.dlg li{font-size:15px}
+.dlg ul,.dlg ol{padding-left:20px;margin:6px 0}
+.dlg .x{float:right;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:none;font-size:22px;line-height:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.tabs button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;min-height:40px;font-size:14px;font-weight:600}
+.tabs button[aria-selected=true]{border-color:var(--c,#f28c28);background:var(--ws)}
+#tWorlds button[aria-selected=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.dlg .warn{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600;margin-top:18px}
+</style>
+<dialog id="teacher"><div class="dlg">
+ <button class="x" id="closeTeacher" aria-label="Chiudi">×</button>
+ <h2>Per il docente</h2>
+ <p>Ogni attività ha una gemella senza schermo: prima il corpo, poi lo schermo. I quattro mondi seguono gli stessi concetti con strumenti sempre più astratti.</p>
+ <div class="tabs" id="tWorlds" role="tablist" aria-label="Mondi"></div>
+ <div class="tabs" id="tTabs" role="tablist" aria-label="Sezioni"></div>
+ <div id="tBody"></div>
+ <button class="warn" id="resetAll">Cancella i progressi su questo dispositivo</button>
+</div></dialog>
+
+<footer class="foot"><div class="wrap">EduCode · EduApp di Emilia Sera — <a href="https://www.edugem.it" rel="noopener" target="_blank">www.edugem.it</a> · Licenza CC BY-NC-SA 4.0 · Nessun dato raccolto: i progressi restano su questo dispositivo.</div></footer>
+<style>.foot{border-top:1px solid var(--line);color:var(--soft);font-size:13px;padding:16px 0 24px}.foot a{color:inherit}</style>
+<script src="js/art.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
