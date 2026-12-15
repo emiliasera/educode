@@ -27,7 +27,7 @@ const badgeOn = b => W.every(w => w.acts.filter(a => a.badge === b).every(a => a
 let wi = 0, ai = 0, li = 0, Wd = W[0], A = null, L = null, S = {}, fails = 0, hintN = 0, busy = false, abort = false, sess = null, ws = null, blk = null, sel = null;
 const isBlockly = t => ['grid', 'pixel', 'recipe', 'cakewrite', 'maze', 'draw'].includes(t);
 function say(t, mood = 'ok') { $('#sayTxt').textContent = t; $('#sayBit').innerHTML = EC.bit(mood, Wd.acc); }
-function speak(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'it-IT'; u.rate = Wd.n === 1 ? .9 : 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function speak(t, it) { try { const u = new SpeechSynthesisUtterance(it ? t : EC.tr(t)); u.lang = it ? 'it-IT' : EC.L[2]; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase())); if (v) u.voice = v; u.rate = Wd.n === 1 ? .9 : 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
 const talk = (t, mood) => { say(t, mood); if (Wd.n === 1) speak(t); };
 let actx = null;
 function tone(f) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(.15, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + .35); o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + .36); } catch (e) {} }
@@ -68,7 +68,7 @@ async function openAct(a, l = 0) {
   ai = a; li = l; A = Wd.acts[ai]; L = A.levels[li]; fails = 0; hintN = 0; sel = null; abort = true; busy = false; sess = null;
   show('play'); setHash(Wd.id + '-' + A.id);
   $('#aTitle').textContent = A.title; $('#aCon').textContent = `Mondo ${Wd.n} · ${A.con}`;
-  renderLv(); $('#aTask').textContent = L.text; hideWin();
+  renderLv(); $('#aTask').textContent = L.text; $('#aTaskIt').hidden = EC.lang === 'it'; $('#aTaskIt span').textContent = L.text; hideWin();
   const bl = isBlockly(L.type);
   $('#blk').hidden = !bl; $('#pal').hidden = bl; $('#runBtn').hidden = !bl; $('#stepBtn').hidden = !bl;
   $('#codeHd').textContent = bl ? 'Il programma di Bit' : L.type === 'cakefollow' ? "L'algoritmo da seguire" : Wd.n === 1 ? 'Tocca qui' : 'Strumenti';
@@ -288,7 +288,7 @@ const DRAW = {
     let h = '<rect width="500" height="500" fill="#e3f6f3"/>' + T(250, 44, L.door, {s: 20, w: 800, c: '#0f6e64'});
     const rows = [[true, true], [true, false], [false, true], [false, false]];
     const cx = [100, 210, 320, 420];
-    h += T(cx[0], 92, L.vars[0], {s: 12.5}) + T(cx[1], 92, L.vars[1], {s: 12.5}) + T(cx[2], 92, 'deve aprirsi?', {s: 12.5}) + T(cx[3], 92, 'la tua regola', {s: 12.5});
+    [L.vars[0], L.vars[1], 'deve aprirsi?', 'la tua regola'].forEach((v, i) => { const ls = wrap(v, 14); ls.forEach((l, j) => h += T(cx[i], 96 - (ls.length - 1) * 7 + j * 14, l, {s: 12})); });
     const icon = v => v ? '<path d="M-10 0 l7 7 l13 -14" stroke="#2fa84f" stroke-width="5" fill="none" stroke-linecap="round"/>' : '<path d="M-8 -8 l16 16 M8 -8 l-16 16" stroke="#e5413b" stroke-width="5" stroke-linecap="round"/>';
     rows.forEach(([a, b], i) => { const y = 140 + i * 74, want = L.rule(a, b), got = f(a, b); h += `<rect x="30" y="${y - 30}" width="440" height="62" rx="12" fill="#fff" stroke="${want === got ? '#9fd8cf' : '#ff9c9c'}" stroke-width="3"/><g transform="translate(${cx[0]} ${y})">${icon(a)}</g><g transform="translate(${cx[1]} ${y})">${icon(b)}</g>${T(cx[2], y + 6, want ? 'sì' : 'no', {s: 18})}<circle cx="${cx[3]}" cy="${y}" r="16" fill="${got ? '#2fa84f' : '#cfd8e6'}" stroke="#1d2340" stroke-width="2"/>`; });
     h += T(250, 450, 'Verde = la porta si apre', {s: 15, w: 500, c: '#5b6076'});
@@ -349,7 +349,7 @@ function drawCake() {
   if (L.type === 'cakewrite') h += `<rect x="330" y="14" width="156" height="150" rx="12" fill="#fff" stroke="#1d2340" stroke-width="2"/>${T(408, 38, 'Modello', {s: 14})}` + cakeSvg(L.target, 408, 150, .42);
   return h;
 }
-function wrap(t, n = 15) { const out = []; let cur = ''; t.split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > n) { if (cur) out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); if (cur) out.push(cur); return out; }
+function wrap(t, n = 15) { t = EC.tr(t); if (!t.includes(' ')) { const c = /[\u3000-\u9fff]/.test(t) ? Math.ceil(n / 2) : n, o = []; for (let i = 0; i < t.length; i += c) o.push(t.slice(i, i + c)); return o; } const out = []; let cur = ''; t.split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > n) { if (cur) out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); if (cur) out.push(cur); return out; }
 function drawFlow() {
   const F = EC.FLOWS[L.flow], N = F.nodes; let h = '<rect width="500" height="500" fill="#fff6ec"/><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b4430"/></marker></defs>';
   const box = k => { const [t, x, y] = N[k]; return t === 'dec' ? {x, y, w: 150, h: 70} : t === 'act' ? {x, y, w: 150, h: 56} : {x, y, w: 110, h: 40}; };
@@ -397,7 +397,7 @@ function panel() {
   else if (t === 'trace') h = `<pre class="pcode">${L.prog.map(esc).join('\n')}</pre><table class="ttab"><thead><tr>${L.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${L.rows.map((r, i) => `<tr><td>${r[0]}</td><td><input inputmode="numeric" data-r="${i}" value="${esc(S.vals[i] ?? '')}" class="${S.bad.includes(i) ? 'bad' : ''}" aria-label="${L.cols[1]} al giro ${r[0]}"></td></tr>`).join('')}</tbody></table>${L.final !== undefined ? `<label class="fin">Che cosa scrive il programma? <input inputmode="numeric" data-r="f" value="${esc(S.vals.f ?? '')}" class="${S.bad.includes('f') ? 'bad' : ''}"></label>` : ''}<button class="big go" id="chk">Controlla</button>`;
   else if (t === 'sort') h = `<div class="stat"><div><b>${S.swaps}</b><small>scambi</small></div><div><b>${S.inv}</b><small>record da battere</small></div></div><p class="pl">Tocca ⇄ tra due contenitori per scambiarli.</p><div class="row">${S.arr.slice(0, -1).map((_, i) => `<button class="chip" data-sw="${i}">${i + 1} ⇄ ${i + 2}</button>`).join('')}</div>`;
   else if (t === 'guess') h = `<form id="gform" class="gform"><label for="gin">Il tuo numero</label><input id="gin" type="number" min="1" max="${L.max}" inputmode="numeric" ${S.done ? 'disabled' : ''}><button class="big go" ${S.done ? 'disabled' : ''}>Prova</button></form><ol class="tries">${S.tries.map(t => `<li>${t.v}: ${t.r === 0 ? 'trovato!' : t.r > 0 ? 'più grande' : 'più piccolo'}</li>`).join('')}</ol>`;
-  else if (t === 'logic') h = `<p class="pl">Costruisci la regola della porta:</p><div class="expr"><button class="tog ${S.na ? 'on' : ''}" data-x="na">NON</button><span class="var">${esc(L.vars[0])}</span><button class="tog op" data-x="op">${S.op}</button><button class="tog ${S.nb ? 'on' : ''}" data-x="nb">NON</button><span class="var">${esc(L.vars[1])}</span></div><p class="pl">Regola: <b>${S.na ? 'NON ' : ''}${esc(L.vars[0])} ${S.op} ${S.nb ? 'NON ' : ''}${esc(L.vars[1])}</b></p><button class="big go" id="chk">Prova la porta</button>`;
+  else if (t === 'logic') h = `<p class="pl">Costruisci la regola della porta:</p><div class="expr"><button class="tog ${S.na ? 'on' : ''}" data-x="na">NON</button><span class="var">${esc(L.vars[0])}</span><button class="tog op" data-x="op">${S.op}</button><button class="tog ${S.nb ? 'on' : ''}" data-x="nb">NON</button><span class="var">${esc(L.vars[1])}</span></div><p class="pl">Regola: <b data-notr>${S.na ? esc(EC.tr('NON')) + ' ' : ''}${esc(EC.tr(L.vars[0]))} ${esc(EC.tr(S.op))} ${S.nb ? esc(EC.tr('NON')) + ' ' : ''}${esc(EC.tr(L.vars[1]))}</b></p><button class="big go" id="chk">Prova la porta</button>`;
   p.innerHTML = h;
 }
 const cakePieces = () => [...Object.keys(EC.CAKE.base).map(v => ['base', v]), ...Object.keys(EC.CAKE.crema).map(v => ['crema', v]), ...Object.keys(EC.CAKE.deco).map(v => ['deco', v])];
@@ -524,7 +524,7 @@ function logicCheck(b) {
 /* =================== BLOCKLY =================== */
 let bReady = null;
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.body.appendChild(s); }); }
-function ensureBlockly() { if (!bReady) bReady = loadScript('js/blockly.js').then(() => loadScript('js/blockly-it.js')).then(setupBlockly); return bReady; }
+function ensureBlockly() { if (!bReady) bReady = loadScript('js/blockly.js').then(() => loadScript(EC.lang === 'it' || EC.lang === 'xx' ? 'js/blockly-it.js' : 'js/blockly-msg/' + EC.L[3] + '.js')).then(setupBlockly); return bReady; }
 function setupBlockly() {
   const STY = {inizio: '#22a447', movimento: '#3d6fe0', ripeti: '#e07a10', azione: '#d6457a', cucina: '#8a5cd6', torta: '#d14b6b', condizione: '#b88a00', funzione: '#6a4bd1'};
   const blockStyles = {}; for (const [k, c] of Object.entries(STY)) blockStyles[k] = {colourPrimary: c, colourSecondary: c, colourTertiary: '#1d2340', hat: k === 'inizio' ? 'cap' : ''};
@@ -558,8 +558,9 @@ function setupBlockly() {
     {type: 'f_def', message0: '%1 definisci %2', args0: [img(EC.ICON.fn, 'funzione', 28), dd('F', ['quadrato', 'triangolo', 'casa'])], message1: '%1', args1: [{type: 'input_statement', name: 'DO'}], style: 'funzione', tooltip: 'I blocchi qui dentro hanno un nome e si usano con «usa»'},
     st({type: 'f_call', message0: '%1 usa %2', args0: [img(EC.ICON.fn, 'usa'), dd('F', ['quadrato', 'triangolo', 'casa'])]}, 'funzione')
   ];
+  const tr = EC.tr; defs.forEach(d => { ['message0', 'message1', 'message2', 'tooltip'].forEach(k => { if (typeof d[k] === 'string') d[k] = tr(d[k]); }); ['args0', 'args1', 'args2'].forEach(k => (d[k] || []).forEach(a => { if (a.alt) a.alt = tr(a.alt); if (a.options) a.options = a.options.map(([l, v]) => [typeof l === 'string' ? tr(l) : {...l, alt: tr(l.alt)}, v]); })); });
   Blockly.defineBlocksWithJsonArray(defs);
-  ws = Blockly.inject('blk', {toolbox: {kind: 'flyoutToolbox', contents: []}, renderer: 'zelos', theme, media: 'media/', sounds: true, trashcan: true,
+  ws = Blockly.inject('blk', {rtl: !!EC.rtl, toolbox: {kind: 'flyoutToolbox', contents: []}, renderer: 'zelos', theme, media: 'media/', sounds: true, trashcan: true,
     zoom: {controls: true, startScale: innerWidth < 600 ? .62 : .82, wheel: false, maxScale: 1.6, minScale: .45}, move: {scrollbars: true, drag: true, wheel: true}});
   if (Blockly.Events.disableOrphans) ws.addChangeListener(Blockly.Events.disableOrphans);
   ws.addChangeListener(e => { if (!busy && e.isUiEvent === false) { sess = null; hl(null); updateInfo(); } });
@@ -828,6 +829,13 @@ $('#tWorlds').addEventListener('click', e => { const b = e.target.closest('butto
 $('#tTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tSel = b.dataset.t; renderTeacher(); } });
 $('#resetAll').addEventListener('click', () => { prog = {_m: 1}; save(); renderHome(); $('#resetAll').textContent = 'Progressi cancellati'; });
 
+/* ---- lingua ---- */
+$('#langSel').innerHTML = EC.LANGS.map(([c, n]) => `<option value="${c}" ${c === EC.lang ? 'selected' : ''}>${n}</option>`).join('');
+$('#langSel').addEventListener('change', e => EC.setLang(e.target.value));
+if (EC.lang !== 'it' && EC.lang !== 'xx') { const b = $('#biBtn'); b.hidden = false; b.setAttribute('aria-pressed', String(EC.bilingual)); b.addEventListener('click', () => { EC.setBilingual(!EC.bilingual); b.setAttribute('aria-pressed', String(EC.bilingual)); }); }
+$('#speakIt').addEventListener('click', () => speak(L.text, true));
+
+{ const h = document.getElementById('heroT'); if (h && EC.lang !== 'it') { const t = EC.tr('Il mondo di Bit'); h.innerHTML = esc(t).replace(/(Bit|Біт\S*|بِت|বিট\S*)/u, '<span>$1</span>'); } }
 /* ---- avvio ---- */
 renderHome();
 const h0 = location.hash.slice(1), [hw, ha] = h0.split('-'), w0 = W.findIndex(w => w.id === hw);

@@ -12,6 +12,14 @@ Fa parte della serie EduApp di Emilia Sera: tutte le app sono raccolte nella vet
 - Il Mondo 1 (infanzia) non richiede lettura: Bit dà le consegne a voce e si gioca toccando figure grandi.
 - Il pulsante «Per il docente» contiene, per ognuna delle 24 attività, obiettivo, versione senza schermo, domande per la discussione e collegamenti con le altre discipline, più un percorso da un'ora per ogni mondo.
 
+## Lingue
+L'app è in **italiano, inglese, francese, spagnolo, rumeno, albanese, ucraino, cinese, arabo e bengalese**: si sceglie dal menu in alto, oppure si apre già nella lingua giusta aggiungendo `?lang=` all'indirizzo (`en`, `fr`, `es`, `ro`, `sq`, `uk`, `zh`, `ar`, `bn`), per esempio https://emiliasera.github.io/educode/?lang=uk.
+- Con una lingua diversa dall'italiano, il pulsante «Anche in italiano» mostra sotto ogni consegna il testo italiano, con il suo pulsante per ascoltarlo: utile nelle classi con alunne e alunni arrivati da poco.
+- In arabo l'interfaccia è da destra a sinistra; i livelli e le soluzioni sono gli stessi in tutte le lingue.
+- La voce usa le voci installate sul dispositivo: per alcune lingue (spesso albanese e bengalese) può mancare.
+- La sezione «Per il docente» è in italiano e in inglese.
+- Le traduzioni sono state preparate con l'aiuto dell'IA: segnalazioni e correzioni di madrelingua sono benvenute.
+
 ## Incorporarla in un sito
 ```html
 <iframe src="https://emiliasera.github.io/educode/" title="EduCode" width="100%" height="860" style="border:0;border-radius:16px" allow="fullscreen; autoplay; clipboard-write" loading="lazy"></iframe>

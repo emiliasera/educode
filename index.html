@@ -24,7 +24,14 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17162a);--card:light-dark(#ffffff,#242340);--ink:light-dark(#1d2340,#f3f1ff);--soft:light-dark(#5b6076,#b9b7cf);--line:light-dark(#efe2cf,#3a3854);--wc:#f28c28;--wd:#b85d10;--ws:light-dark(#fff0dd,#33281c);--go:#22a447;--bl:#3d6fe0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,"Noto Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.lang select{background:transparent;color:#fff;border:0;font:600 15px Lexend,"Noto Sans",system-ui,sans-serif;max-width:120px;cursor:pointer}
+.lang select option{color:#1d2340}
+.bitog{gap:6px}.bitog b{background:#fff;color:#1d2340;border-radius:6px;padding:0 6px;font-size:13px}.bitog[aria-pressed=false]{opacity:.55}
+.tasks{display:grid;gap:4px}
+.task .it{margin:0;font-size:15px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.itsp{border:2px solid var(--line);background:var(--card);border-radius:8px;font:700 12px Lexend,sans-serif;padding:2px 6px;color:var(--ink);min-height:28px}
+body:not(.bi) #aTaskIt{display:none}
 h1,h2,h3{line-height:1.08;margin:0}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
@@ -45,17 +52,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <style>
 .top{background:#1d2340;color:#fff}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.5px;background:none;border:0;padding:0;color:#fff}
+.logo{direction:ltr;display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.5px;background:none;border:0;padding:0;color:#fff}
 .logo svg{width:40px;height:40px}
-.logo span{color:#ffd34d}
+.logo b{font-weight:inherit}.logo span{color:#ffd34d}
 .top .sp{flex:1}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;min-height:44px}
 .pill svg{width:20px;height:20px}
 @media(max-width:560px){.pill .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 </style>
 <header class="top"><div class="wrap">
- <button class="logo" id="goHome" aria-label="EduCode, torna alla mappa"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="6" x2="50" y2="20" stroke="#fff" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#ffd34d"/><rect x="18" y="20" width="64" height="48" rx="15" fill="#2ec4b6" stroke="#fff" stroke-width="4"/><rect x="27" y="29" width="46" height="30" rx="9" fill="#1d2340"/><ellipse cx="41" cy="42" rx="4.5" ry="6" fill="#fff"/><ellipse cx="59" cy="42" rx="4.5" ry="6" fill="#fff"/><path d="M42 50 Q50 56 58 50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="70" width="40" height="18" rx="6" fill="#2ec4b6" stroke="#fff" stroke-width="4"/></svg>Edu<span>Code</span></button>
+ <button class="logo" id="goHome" aria-label="EduCode, torna alla mappa"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="6" x2="50" y2="20" stroke="#fff" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#ffd34d"/><rect x="18" y="20" width="64" height="48" rx="15" fill="#2ec4b6" stroke="#fff" stroke-width="4"/><rect x="27" y="29" width="46" height="30" rx="9" fill="#1d2340"/><ellipse cx="41" cy="42" rx="4.5" ry="6" fill="#fff"/><ellipse cx="59" cy="42" rx="4.5" ry="6" fill="#fff"/><path d="M42 50 Q50 56 58 50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="70" width="40" height="18" rx="6" fill="#2ec4b6" stroke="#fff" stroke-width="4"/></svg><b>Edu<span>Code</span></b></button>
  <span class="sp"></span>
+ <label class="pill lang" data-notr><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#fff" stroke-width="2"/></svg><select id="langSel" aria-label="Lingua · Language"></select></label>
+ <button class="pill bitog" id="biBtn" hidden aria-pressed="true"><b>IT</b><span class="lbl">Anche in italiano</span></button>
  <span class="pill" id="starTot" aria-label="Stelle raccolte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffd34d"/></svg><span>0</span></span>
  <button class="pill" id="openTeacher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z" fill="#fff"/><path d="M7 10v5c0 2 10 2 10 0v-5" fill="none" stroke="#fff" stroke-width="2"/></svg><span class="lbl">Per il docente</span></button>
 </div></header>
@@ -85,7 +94,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </style>
 <section class="hero"><div class="wrap">
  <div>
-  <h1>Il mondo di <span>Bit</span></h1>
+  <h1 id="heroT" data-notr>Il mondo di <span>Bit</span></h1>
   <p>Bit è un robot che fa esattamente quello che gli dici. Quattro mondi per imparare a pensare come un programmatore, dai 4 ai 14 anni.</p>
  </div>
  <svg id="map" viewBox="0 0 760 380" role="img" aria-label="Mappa dei quattro mondi di EduCode">
@@ -150,7 +159,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .back{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600}
 .bar h2{font-size:24px;font-weight:800}
 .bar .con{font-size:14px;opacity:.92}
-.lv{display:flex;gap:8px;margin-left:auto}
+.lv{display:flex;gap:8px;margin-inline-start:auto}
 .lv button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:12px;min-width:70px;min-height:48px;padding:4px 10px;font-weight:700;display:grid;justify-items:center;line-height:1.1}
 .lv button[aria-current=true]{background:#fff;color:var(--wd)}
 .lv .stars svg{width:12px;height:12px}
@@ -161,7 +170,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;padding:14px 0 30px}
 @media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
 .stagebox{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:12px;position:relative;overflow:hidden}
-#stage{width:100%;height:auto;display:block;border-radius:16px;background:#e9f6dc;touch-action:manipulation}
+#stage{direction:ltr;width:100%;height:auto;display:block;border-radius:16px;background:#e9f6dc;touch-action:manipulation}
 #stage .bitg{transition:transform .38s cubic-bezier(.3,1.4,.6,1)}
 .say{display:flex;gap:10px;align-items:flex-start;margin-top:10px;min-height:66px}
 .say svg{width:56px;height:56px;flex:none}
@@ -221,8 +230,8 @@ input.bad,.lt input.bad{border-color:#e5413b;background:#ffe9e9}
 .avail{display:grid;gap:8px}
 .pline{border:2px dashed var(--line);background:var(--bg);border-radius:12px;min-height:46px;padding:8px 12px;text-align:left;font:600 15px ui-monospace,Menlo,monospace}
 .prog{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:l}
-.prog li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:6px 6px 6px calc(10px + var(--ind,0) * 26px);background:var(--card);counter-increment:l}
-.prog li::before{content:counter(l);font-weight:800;color:var(--soft);min-width:18px;margin-left:calc(var(--ind,0) * -26px);margin-right:calc(var(--ind,0) * 26px)}
+.prog li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:6px;padding-inline-start:calc(10px + var(--ind,0) * 26px);background:var(--card);counter-increment:l}
+.prog li::before{content:counter(l);font-weight:800;color:var(--soft);min-width:18px;margin-inline-start:calc(var(--ind,0) * -26px);margin-inline-end:calc(var(--ind,0) * 26px)}
 .prog li code{flex:1;font:600 15px ui-monospace,Menlo,monospace}
 .prog li span{display:flex;gap:4px}
 .prog li span button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800}
@@ -260,7 +269,7 @@ input.bad,.lt input.bad{border-color:#e5413b;background:#ffe9e9}
  <div class="lv" id="lvBtns" role="group" aria-label="Livelli"></div>
 </div></div>
 <div class="wrap">
- <div class="task"><button class="ico-btn" id="speakBtn" aria-label="Ascolta la consegna"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="aTask"></p></div>
+ <div class="task"><button class="ico-btn" id="speakBtn" aria-label="Ascolta la consegna"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="tasks"><p id="aTask"></p><p id="aTaskIt" class="it" lang="it" data-notr hidden><button class="itsp" id="speakIt" aria-label="Ascolta in italiano">IT</button><span dir="ltr"></span></p></div></div>
  <div class="board">
   <div>
    <div class="stagebox">
@@ -312,8 +321,6 @@ dialog::backdrop{background:rgba(20,20,40,.55)}
 
 <footer class="foot"><div class="wrap">EduCode · EduApp di Emilia Sera — <a href="https://www.edugem.it" rel="noopener" target="_blank">www.edugem.it</a> · Licenza CC BY-NC-SA 4.0 · Nessun dato raccolto: i progressi restano su questo dispositivo.</div></footer>
 <style>.foot{border-top:1px solid var(--line);color:var(--soft);font-size:13px;padding:16px 0 24px}.foot a{color:inherit}</style>
-<script src="js/art.js"></script>
-<script src="js/levels.js"></script>
-<script src="js/app.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>
